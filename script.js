@@ -39,49 +39,26 @@ function typeEffect() {
 typeEffect();
 
 
-/* 2. MOBILE MENU */
-
+// Mobile navigation menu
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", function() {
-    navLinks.classList.toggle("active");
-});
-
-document.querySelectorAll("#navLinks a").forEach(link => {
-    link.addEventListener("click", function() {
-        navLinks.classList.remove("active");
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
     });
-});
+}
 
-
-/* 3. SCROLL ANIMATION */
-
-const revealElements = document.querySelectorAll(
-    ".section-tag, .section-title, .about-card, " +
-    ".detail, .skill-card, .project-card, .education-card"
-);
-
-revealElements.forEach(element => {
-    element.classList.add("reveal");
-});
-
-const observer = new IntersectionObserver(entries => {
-
-    entries.forEach(entry => {
-
+// Scroll reveal animation
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
         if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+            entry.target.classList.add("show");
         }
-
     });
-
-}, {
-    threshold: 0.12
 });
 
-revealElements.forEach(element => {
+document.querySelectorAll(".reveal").forEach((element) => {
     observer.observe(element);
 });
 
